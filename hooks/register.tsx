@@ -5,22 +5,22 @@ const { theme, problems } = makeColors({
   label: 'Lain // The Wired',
   only: 'dark',
   roles: {
-    accent:  '#39ff14', // phosphor green
-    danger:  '#ff2244', // alert red
-    success: '#00e050', // wired green
-    warning: '#ffb000', // amber
-    pro:     '#00ffe0', // cyan wired
+    accent:  '#c77dff', // electric violet
+    danger:  '#ff3a6e', // wired red
+    success: '#00e5ff', // cyan signal
+    warning: '#ffd60a', // amber
+    pro:     '#80ffdb', // seafoam
   },
   dark: {
     gray: {
       anchors: {
-        'surface-0':      '#010301', // near-void black
-        'surface-1':      '#060b06',
-        'surface-2':      '#0a110a',
-        'surface-3':      '#0d160d',
-        'text-primary':   '#39ff14', // phosphor
-        'text-secondary': '#1db010',
-        'text-muted':     '#139d13',
+        'surface-0':      '#060010', // near-void indigo-black
+        'surface-1':      '#0d0820',
+        'surface-2':      '#130d2a',
+        'surface-3':      '#1a1235',
+        'text-primary':   '#c4b5fd', // soft lavender
+        'text-secondary': '#9b72cf', // mid violet
+        'text-muted':     '#6b4fa0', // muted purple
       },
     },
   },
@@ -29,7 +29,7 @@ const { theme, problems } = makeColors({
 const BASE: ThemeSetArgs = {
   colors: theme,
   overrideColorScheme: 'dark',
-  backdrop: { color: '#010301' },
+  backdrop: { color: '#060010' },
 }
 
 const STYLED: ThemeSetArgs = {
@@ -46,26 +46,26 @@ const STYLED: ThemeSetArgs = {
       letterSpacing: 1,
     },
     AssistantMessage: {
-      color: '#39ff14',
-      backgroundColor: '#060b06',
-      borderColor: '#1db010',
+      color: '#c4b5fd',
+      backgroundColor: '#0d0820',
+      borderColor: '#5b21b6',
       borderWidth: 1,
       radius: 2,
       paddingX: 14,
       paddingY: 10,
     },
     UserMessage: {
-      color: '#39ff14',
-      backgroundColor: '#0a110a',
-      borderColor: '#39ff14',
+      color: '#c4b5fd',
+      backgroundColor: '#130d2a',
+      borderColor: '#c77dff',
       borderWidth: 1,
       radius: 2,
       paddingX: 12,
       paddingY: 8,
     },
     ToolUse: {
-      color: '#1db010',
-      backgroundColor: '#030603',
+      color: '#9b72cf',
+      backgroundColor: '#08051a',
       radius: 2,
       paddingX: 8,
     },

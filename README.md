@@ -23,18 +23,18 @@ The theme applies on session start. No configuration needed.
 
 | Role | Hex | Use |
 |------|-----|-----|
-| `surface-0` | `#010301` | near-void black background |
-| `surface-1` | `#060b06` | panels, sidebars |
-| `surface-2` | `#0a110a` | elevated surfaces |
-| `surface-3` | `#0d160d` | selection, hover |
-| `text-primary` | `#39ff14` | phosphor green — main text |
-| `text-secondary` | `#1db010` | secondary text, borders |
-| `text-muted` | `#139d13` | muted, metadata |
-| accent | `#39ff14` | phosphor green |
-| danger | `#ff2244` | alert red |
-| success | `#00e050` | wired green |
-| warning | `#ffb000` | amber |
-| pro | `#00ffe0` | cyan |
+| `surface-0` | `#060010` | near-void indigo-black |
+| `surface-1` | `#0d0820` | panels, sidebars |
+| `surface-2` | `#130d2a` | elevated surfaces |
+| `surface-3` | `#1a1235` | selection, hover |
+| `text-primary` | `#c4b5fd` | soft lavender — main text |
+| `text-secondary` | `#9b72cf` | mid violet |
+| `text-muted` | `#6b4fa0` | muted, metadata |
+| accent | `#c77dff` | electric violet |
+| danger | `#ff3a6e` | wired red |
+| success | `#00e5ff` | cyan signal |
+| warning | `#ffd60a` | amber |
+| pro | `#80ffdb` | seafoam |
 
 ## Files
 

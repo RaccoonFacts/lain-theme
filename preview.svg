@@ -3,124 +3,180 @@
     <style>
       text { font-family: 'Courier New', Courier, monospace; }
     </style>
+    <pattern id="scan" x="0" y="0" width="1" height="3" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#000000" opacity="0.35"/>
+    </pattern>
+    <filter id="glow-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <linearGradient id="sidebarGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#060010"/>
+      <stop offset="100%" stop-color="#0d0820"/>
+    </linearGradient>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d0820"/>
+      <stop offset="100%" stop-color="#060010"/>
+    </linearGradient>
+    <linearGradient id="msgAssist" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0d0820"/>
+      <stop offset="100%" stop-color="#100a24"/>
+    </linearGradient>
+    <linearGradient id="msgUser" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#130d2a"/>
+      <stop offset="100%" stop-color="#170f30"/>
+    </linearGradient>
+    <radialGradient id="cornerGlow" cx="100%" cy="0%" r="30%">
+      <stop offset="0%" stop-color="#c77dff" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#c77dff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cornerGlow2" cx="20%" cy="100%" r="25%">
+      <stop offset="0%" stop-color="#5b21b6" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#5b21b6" stop-opacity="0"/>
+    </radialGradient>
   </defs>
 
-  <!-- Main background -->
-  <rect width="1280" height="780" fill="#010301"/>
+  <!-- BACKGROUND -->
+  <rect width="1280" height="780" fill="#060010"/>
+  <rect width="1280" height="780" fill="url(#cornerGlow)"/>
+  <rect width="1280" height="780" fill="url(#cornerGlow2)"/>
 
-  <!-- Sidebar bg -->
-  <rect width="224" height="780" fill="#060b06"/>
-  <!-- Sidebar right border -->
-  <line x1="224" y1="0" x2="224" y2="780" stroke="#1db01030" stroke-width="1"/>
+  <!-- SIDEBAR -->
+  <rect width="224" height="780" fill="url(#sidebarGrad)"/>
+  <line x1="224" y1="0" x2="224" y2="780" stroke="#5b21b6" stroke-width="1" opacity="0.6"/>
+  <rect x="221" y="0" width="3" height="780" fill="#c77dff" opacity="0.04"/>
 
-  <!-- Sidebar logo -->
-  <text x="16" y="30" fill="#1db010" font-size="11" letter-spacing="3">CLAUDE CODE</text>
-  <line x1="0" y1="44" x2="224" y2="44" stroke="#1db01022" stroke-width="1"/>
+  <!-- Logo -->
+  <text x="16" y="22" fill="#6b4fa0" font-size="9" letter-spacing="4">CLAUDE CODE</text>
+  <line x1="12" y1="32" x2="210" y2="32" stroke="#5b21b6" stroke-width="1" opacity="0.3"/>
+  <circle cx="204" cy="22" r="3" fill="none" stroke="#c77dff" stroke-width="1" opacity="0.5"/>
+  <circle cx="204" cy="22" r="1.2" fill="#c77dff" opacity="0.4"/>
 
-  <!-- Sidebar section label -->
-  <text x="16" y="68" fill="#107808" font-size="10" letter-spacing="2">RECENTS</text>
+  <!-- Recents label -->
+  <text x="16" y="54" fill="#6b4fa0" font-size="9" letter-spacing="3">RECENTS</text>
 
-  <!-- Active session item - highlight bar -->
-  <rect x="0" y="74" width="224" height="28" fill="#0a110a"/>
-  <rect x="0" y="74" width="2" height="28" fill="#39ff14"/>
-  <text x="14" y="92" fill="#39ff14" font-size="12">lain terminal mod</text>
+  <!-- Active session -->
+  <rect x="0" y="60" width="224" height="30" fill="#130d2a"/>
+  <rect x="0" y="60" width="2" height="30" fill="#c77dff" filter="url(#glow-soft)"/>
+  <text x="14" y="80" fill="#c4b5fd" font-size="12">lain terminal mod</text>
+  <circle cx="210" cy="75" r="2.5" fill="#c77dff" opacity="0.7"/>
 
   <!-- Other sessions -->
-  <text x="14" y="121" fill="#139d13" font-size="12">firmware re session</text>
-  <text x="14" y="148" fill="#139d13" font-size="12">echo command work</text>
-  <text x="14" y="175" fill="#107808" font-size="12">wired protocol scan</text>
-  <text x="14" y="202" fill="#107808" font-size="12">c# memory reader</text>
+  <text x="14" y="109" fill="#6b4fa0" font-size="12">firmware re session</text>
+  <text x="14" y="136" fill="#6b4fa0" font-size="12">echo command work</text>
+  <text x="14" y="163" fill="#4a3570" font-size="12">wired protocol scan</text>
+  <text x="14" y="190" fill="#4a3570" font-size="12">c# memory reader</text>
+  <text x="14" y="217" fill="#3a2858" font-size="12">old session...</text>
 
-  <!-- Sidebar section -->
-  <text x="16" y="260" fill="#107808" font-size="10" letter-spacing="2">WORKSPACE</text>
-  <text x="14" y="285" fill="#139d13" font-size="12">preferences</text>
-  <text x="14" y="311" fill="#139d13" font-size="12">mcp servers</text>
+  <line x1="12" y1="234" x2="210" y2="234" stroke="#5b21b6" stroke-width="1" opacity="0.2"/>
 
-  <!-- Title bar -->
-  <rect x="224" y="0" width="1056" height="44" fill="#060b06"/>
-  <line x1="224" y1="44" x2="1280" y2="44" stroke="#1db01022" stroke-width="1"/>
-  <text x="244" y="27" fill="#1db010" font-size="12" letter-spacing="2">lain // the wired</text>
-  <text x="1050" y="27" fill="#107808" font-size="11">claude-sonnet</text>
-  <text x="1140" y="27" fill="#139d13" font-size="11">lain-theme v0.1.0</text>
+  <text x="16" y="256" fill="#6b4fa0" font-size="9" letter-spacing="3">WORKSPACE</text>
+  <text x="14" y="280" fill="#6b4fa0" font-size="12">preferences</text>
+  <text x="14" y="306" fill="#6b4fa0" font-size="12">mcp servers</text>
+  <text x="14" y="332" fill="#4a3570" font-size="12">plugins</text>
 
-  <!-- ── Message area ── -->
+  <!-- Sidebar bottom status -->
+  <line x1="12" y1="740" x2="210" y2="740" stroke="#5b21b6" stroke-width="1" opacity="0.2"/>
+  <text x="14" y="758" fill="#5b21b6" font-size="10">lain-theme v0.1.0  ·  wired</text>
 
-  <!-- User message 1 -->
-  <rect x="600" y="68" width="636" height="38" fill="#0a110a" rx="2" ry="2"/>
-  <rect x="600" y="68" width="636" height="38" fill="none" stroke="#39ff14" stroke-width="1" rx="2" ry="2"/>
-  <text x="616" y="92" fill="#39ff14" font-size="13">write me a register hook that logs every tool call to a file</text>
+  <!-- TITLE BAR -->
+  <rect x="224" y="0" width="1056" height="44" fill="url(#headerGrad)"/>
+  <line x1="224" y1="44" x2="1280" y2="44" stroke="#5b21b6" stroke-width="1" opacity="0.5"/>
+  <line x1="224" y1="44" x2="1280" y2="44" stroke="#c77dff" stroke-width="1" opacity="0.15"/>
+  <text x="244" y="27" fill="#9b72cf" font-size="12" letter-spacing="3">lain // the wired</text>
+  <text x="430" y="27" fill="#5b21b6" font-size="12" opacity="0.5">│</text>
+  <text x="1020" y="27" fill="#6b4fa0" font-size="11">claude-sonnet</text>
+  <circle cx="1130" cy="22" r="3" fill="#c77dff" opacity="0.6"/>
+  <text x="1138" y="27" fill="#9b72cf" font-size="11">lain-theme</text>
 
-  <!-- Tool use row 1 -->
-  <rect x="244" y="122" width="380" height="26" fill="#030603" rx="2" ry="2"/>
-  <text x="258" y="139" fill="#107808" font-size="12">⬡</text>
-  <text x="274" y="139" fill="#1db010" font-size="12">Read</text>
-  <text x="318" y="139" fill="#107808" font-size="12">claude-code.d.ts · lines 1–80</text>
+  <!-- USER MESSAGE 1 -->
+  <rect x="600" y="62" width="636" height="40" fill="url(#msgUser)" rx="2" ry="2"/>
+  <rect x="600" y="62" width="636" height="40" fill="none" stroke="#c77dff" stroke-width="1" rx="2" ry="2" opacity="0.8"/>
+  <rect x="600" y="62" width="2" height="40" fill="#c77dff" rx="1" opacity="0.9"/>
+  <text x="616" y="87" fill="#c4b5fd" font-size="13">write me a register hook that logs every tool call to a file</text>
 
-  <!-- Assistant message 1 -->
-  <rect x="244" y="162" width="720" height="100" fill="#060b06" rx="2" ry="2"/>
-  <rect x="244" y="162" width="720" height="100" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
-  <text x="258" y="183" fill="#39ff14" font-size="13" font-weight="bold" letter-spacing="1">register.tsx</text>
-  <text x="258" y="205" fill="#39ff14" font-size="13">Hook</text>
-  <rect x="295" y="192" width="80" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="299" y="205" fill="#00ffe0" font-size="12">tool.call</text>
-  <text x="379" y="205" fill="#39ff14" font-size="13">after</text>
-  <rect x="411" y="192" width="62" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="415" y="205" fill="#00ffe0" font-size="12">next(e)</text>
-  <text x="477" y="205" fill="#39ff14" font-size="13">so you get the result too.</text>
-  <text x="258" y="229" fill="#39ff14" font-size="13">Write to</text>
-  <rect x="307" y="216" width="92" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="311" y="229" fill="#00ffe0" font-size="12">$.fs.write</text>
-  <text x="403" y="229" fill="#39ff14" font-size="13">— the engine keeps handles open between calls.</text>
-  <text x="258" y="251" fill="#139d13" font-size="13">Each entry: timestamp, tool name, truncated args, exit status.</text>
+  <!-- TOOL USE ROW -->
+  <rect x="244" y="118" width="360" height="26" fill="#08051a" rx="2" ry="2"/>
+  <rect x="244" y="118" width="360" height="26" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.6"/>
+  <text x="258" y="135" fill="#5b21b6" font-size="12">◈</text>
+  <text x="274" y="135" fill="#9b72cf" font-size="12">Read</text>
+  <text x="318" y="135" fill="#6b4fa0" font-size="12">claude-code.d.ts · lines 1–80</text>
 
-  <!-- Tool use row 2 -->
-  <rect x="244" y="278" width="300" height="26" fill="#030603" rx="2" ry="2"/>
-  <text x="258" y="295" fill="#107808" font-size="12">⬡</text>
-  <text x="274" y="295" fill="#1db010" font-size="12">Write</text>
-  <text x="318" y="295" fill="#107808" font-size="12">hooks/register.tsx</text>
+  <!-- ASSISTANT MESSAGE 1 -->
+  <rect x="244" y="158" width="740" height="108" fill="url(#msgAssist)" rx="2" ry="2"/>
+  <rect x="244" y="158" width="740" height="108" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.7"/>
+  <rect x="244" y="158" width="2" height="108" fill="#9b72cf" rx="1" opacity="0.6"/>
+  <text x="258" y="179" fill="#c4b5fd" font-size="13" font-weight="bold" letter-spacing="1">register.tsx</text>
+  <rect x="296" y="185" width="68" height="18" fill="#08051a" rx="2" ry="2"/>
+  <rect x="296" y="185" width="68" height="18" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.5"/>
+  <text x="302" y="198" fill="#c77dff" font-size="11">tool.call</text>
+  <text x="368" y="198" fill="#c4b5fd" font-size="13"> after </text>
+  <rect x="404" y="185" width="58" height="18" fill="#08051a" rx="2" ry="2"/>
+  <rect x="404" y="185" width="58" height="18" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.5"/>
+  <text x="410" y="198" fill="#c77dff" font-size="11">next(e)</text>
+  <text x="466" y="198" fill="#c4b5fd" font-size="13"> so you get the result too.</text>
+  <text x="258" y="222" fill="#c4b5fd" font-size="13">Write to </text>
+  <rect x="306" y="208" width="88" height="18" fill="#08051a" rx="2" ry="2"/>
+  <rect x="306" y="208" width="88" height="18" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.5"/>
+  <text x="312" y="221" fill="#c77dff" font-size="11">$.fs.write</text>
+  <text x="398" y="222" fill="#c4b5fd" font-size="13"> — engine keeps handles open between calls.</text>
+  <text x="258" y="246" fill="#9b72cf" font-size="13">Each entry: timestamp, tool name, truncated args, exit status.</text>
+  <text x="258" y="262" fill="#6b4fa0" font-size="12">· mod folder · watch active</text>
 
-  <!-- Assistant message 2 -->
-  <rect x="244" y="318" width="600" height="66" fill="#060b06" rx="2" ry="2"/>
-  <rect x="244" y="318" width="600" height="66" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
-  <text x="258" y="339" fill="#39ff14" font-size="13">Written. The hook runs</text>
-  <rect x="398" y="326" width="62" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="402" y="339" fill="#00ffe0" font-size="12">next(e)</text>
-  <text x="464" y="339" fill="#39ff14" font-size="13">first, then appends to</text>
-  <rect x="627" y="326" width="118" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="631" y="339" fill="#00ffe0" font-size="12">tool-calls.log</text>
-  <text x="753" y="339" fill="#39ff14" font-size="13">.</text>
-  <text x="258" y="362" fill="#139d13" font-size="13">Reload happens automatically when the turn ends.</text>
-  <text x="258" y="375" fill="#107808" font-size="12">· mod folder · watch active</text>
+  <!-- TOOL USE ROW 2 -->
+  <rect x="244" y="280" width="300" height="26" fill="#08051a" rx="2" ry="2"/>
+  <rect x="244" y="280" width="300" height="26" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.6"/>
+  <text x="258" y="297" fill="#5b21b6" font-size="12">◈</text>
+  <text x="274" y="297" fill="#9b72cf" font-size="12">Write</text>
+  <text x="318" y="297" fill="#6b4fa0" font-size="12">hooks/register.tsx</text>
 
-  <!-- User message 2 -->
-  <rect x="720" y="400" width="516" height="38" fill="#0a110a" rx="2" ry="2"/>
-  <rect x="720" y="400" width="516" height="38" fill="none" stroke="#39ff14" stroke-width="1" rx="2" ry="2"/>
-  <text x="736" y="424" fill="#39ff14" font-size="13">nice. does it handle tool errors too</text>
+  <!-- ASSISTANT MESSAGE 2 -->
+  <rect x="244" y="320" width="620" height="66" fill="url(#msgAssist)" rx="2" ry="2"/>
+  <rect x="244" y="320" width="620" height="66" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.7"/>
+  <rect x="244" y="320" width="2" height="66" fill="#9b72cf" rx="1" opacity="0.6"/>
+  <text x="258" y="341" fill="#c4b5fd" font-size="13">Written. The hook runs </text>
+  <rect x="398" y="327" width="58" height="18" fill="#08051a" rx="2" ry="2"/>
+  <text x="404" y="340" fill="#c77dff" font-size="11">next(e)</text>
+  <text x="460" y="341" fill="#c4b5fd" font-size="13"> first, then appends to </text>
+  <rect x="634" y="327" width="110" height="18" fill="#08051a" rx="2" ry="2"/>
+  <text x="640" y="340" fill="#c77dff" font-size="11">tool-calls.log</text>
+  <text x="748" y="341" fill="#c4b5fd" font-size="13">.</text>
+  <text x="258" y="365" fill="#9b72cf" font-size="13">Reload happens automatically when the turn ends.</text>
 
-  <!-- Assistant message 3 -->
-  <rect x="244" y="454" width="740" height="80" fill="#060b06" rx="2" ry="2"/>
-  <rect x="244" y="454" width="740" height="80" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
-  <text x="258" y="475" fill="#39ff14" font-size="13">Yes —</text>
-  <rect x="295" y="462" width="62" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="299" y="475" fill="#00ffe0" font-size="12">next(e)</text>
-  <text x="361" y="475" fill="#39ff14" font-size="13">resolves to the result object regardless; check</text>
-  <rect x="665" y="462" width="104" height="18" fill="#030603" rx="1" ry="1"/>
-  <text x="669" y="475" fill="#ffb000" font-size="12">result.error</text>
-  <text x="258" y="499" fill="#39ff14" font-size="13">after the await and log it separately if set.</text>
-  <text x="258" y="521" fill="#139d13" font-size="13">If the tool throws instead of returning an error, the hook's own catch covers it.</text>
+  <!-- USER MESSAGE 2 -->
+  <rect x="740" y="402" width="496" height="40" fill="url(#msgUser)" rx="2" ry="2"/>
+  <rect x="740" y="402" width="496" height="40" fill="none" stroke="#c77dff" stroke-width="1" rx="2" ry="2" opacity="0.8"/>
+  <rect x="740" y="402" width="2" height="40" fill="#c77dff" rx="1" opacity="0.9"/>
+  <text x="756" y="427" fill="#c4b5fd" font-size="13">does it handle tool errors too</text>
 
-  <!-- Input bar -->
-  <rect x="224" y="736" width="1056" height="44" fill="#060b06"/>
-  <line x1="224" y1="736" x2="1280" y2="736" stroke="#1db01022" stroke-width="1"/>
-  <rect x="244" y="750" width="940" height="22" fill="#0a110a" rx="2" ry="2"/>
-  <rect x="244" y="750" width="940" height="22" fill="none" stroke="#1db01055" stroke-width="1" rx="2" ry="2"/>
-  <text x="1200" y="765" fill="#107808" font-size="11">↵ send</text>
+  <!-- ASSISTANT MESSAGE 3 -->
+  <rect x="244" y="456" width="760" height="82" fill="url(#msgAssist)" rx="2" ry="2"/>
+  <rect x="244" y="456" width="760" height="82" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.7"/>
+  <rect x="244" y="456" width="2" height="82" fill="#9b72cf" rx="1" opacity="0.6"/>
+  <text x="258" y="477" fill="#c4b5fd" font-size="13">Yes — </text>
+  <rect x="296" y="463" width="58" height="18" fill="#08051a" rx="2" ry="2"/>
+  <text x="302" y="476" fill="#c77dff" font-size="11">next(e)</text>
+  <text x="358" y="477" fill="#c4b5fd" font-size="13"> resolves to the result object regardless; check </text>
+  <rect x="672" y="463" width="96" height="18" fill="#08051a" rx="2" ry="2"/>
+  <text x="678" y="476" fill="#ffd60a" font-size="11">result.error</text>
+  <text x="258" y="501" fill="#c4b5fd" font-size="13">after the await and log it separately if set.</text>
+  <text x="258" y="523" fill="#9b72cf" font-size="13">If the tool throws, the hook's own catch covers it.</text>
 
-  <!-- Subtle scanline overlay every 4px -->
-  <rect width="1280" height="780" fill="url(#scan)" opacity="0.04"/>
-  <defs>
-    <pattern id="scan" x="0" y="0" width="1" height="4" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="1" height="1" fill="#000000"/>
-    </pattern>
-  </defs>
+  <!-- TYPING DOTS -->
+  <rect x="244" y="554" width="80" height="28" fill="#0d0820" rx="2" ry="2"/>
+  <rect x="244" y="554" width="80" height="28" fill="none" stroke="#5b21b6" stroke-width="1" rx="2" ry="2" opacity="0.4"/>
+  <circle cx="265" cy="568" r="3.5" fill="#c77dff" opacity="0.5"/>
+  <circle cx="280" cy="568" r="3.5" fill="#c77dff" opacity="0.7"/>
+  <circle cx="295" cy="568" r="3.5" fill="#c77dff" opacity="0.4"/>
+
+  <!-- INPUT BAR -->
+  <rect x="224" y="736" width="1056" height="44" fill="#0d0820"/>
+  <line x1="224" y1="736" x2="1280" y2="736" stroke="#5b21b6" stroke-width="1" opacity="0.5"/>
+  <rect x="244" y="750" width="940" height="22" rx="2" ry="2" fill="#06001880"/>
+  <rect x="244" y="750" width="940" height="22" rx="2" ry="2" fill="none" stroke="#5b21b6" stroke-width="1" opacity="0.5"/>
+  <rect x="253" y="757" width="1.5" height="12" fill="#c77dff" opacity="0.8"/>
+  <text x="1198" y="765" fill="#6b4fa0" font-size="11">↵</text>
+
+  <!-- Final scanline -->
+  <rect width="1280" height="780" fill="url(#scan)" opacity="0.3"/>
 </svg>
