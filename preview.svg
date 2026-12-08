@@ -1,0 +1,126 @@
+<svg width="1280" height="780" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 780">
+  <defs>
+    <style>
+      text { font-family: 'Courier New', Courier, monospace; }
+    </style>
+  </defs>
+
+  <!-- Main background -->
+  <rect width="1280" height="780" fill="#010301"/>
+
+  <!-- Sidebar bg -->
+  <rect width="224" height="780" fill="#060b06"/>
+  <!-- Sidebar right border -->
+  <line x1="224" y1="0" x2="224" y2="780" stroke="#1db01030" stroke-width="1"/>
+
+  <!-- Sidebar logo -->
+  <text x="16" y="30" fill="#1db010" font-size="11" letter-spacing="3">CLAUDE CODE</text>
+  <line x1="0" y1="44" x2="224" y2="44" stroke="#1db01022" stroke-width="1"/>
+
+  <!-- Sidebar section label -->
+  <text x="16" y="68" fill="#107808" font-size="10" letter-spacing="2">RECENTS</text>
+
+  <!-- Active session item - highlight bar -->
+  <rect x="0" y="74" width="224" height="28" fill="#0a110a"/>
+  <rect x="0" y="74" width="2" height="28" fill="#39ff14"/>
+  <text x="14" y="92" fill="#39ff14" font-size="12">lain terminal mod</text>
+
+  <!-- Other sessions -->
+  <text x="14" y="121" fill="#139d13" font-size="12">firmware re session</text>
+  <text x="14" y="148" fill="#139d13" font-size="12">echo command work</text>
+  <text x="14" y="175" fill="#107808" font-size="12">wired protocol scan</text>
+  <text x="14" y="202" fill="#107808" font-size="12">c# memory reader</text>
+
+  <!-- Sidebar section -->
+  <text x="16" y="260" fill="#107808" font-size="10" letter-spacing="2">WORKSPACE</text>
+  <text x="14" y="285" fill="#139d13" font-size="12">preferences</text>
+  <text x="14" y="311" fill="#139d13" font-size="12">mcp servers</text>
+
+  <!-- Title bar -->
+  <rect x="224" y="0" width="1056" height="44" fill="#060b06"/>
+  <line x1="224" y1="44" x2="1280" y2="44" stroke="#1db01022" stroke-width="1"/>
+  <text x="244" y="27" fill="#1db010" font-size="12" letter-spacing="2">lain // the wired</text>
+  <text x="1050" y="27" fill="#107808" font-size="11">claude-sonnet</text>
+  <text x="1140" y="27" fill="#139d13" font-size="11">lain-theme v0.1.0</text>
+
+  <!-- ── Message area ── -->
+
+  <!-- User message 1 -->
+  <rect x="600" y="68" width="636" height="38" fill="#0a110a" rx="2" ry="2"/>
+  <rect x="600" y="68" width="636" height="38" fill="none" stroke="#39ff14" stroke-width="1" rx="2" ry="2"/>
+  <text x="616" y="92" fill="#39ff14" font-size="13">write me a register hook that logs every tool call to a file</text>
+
+  <!-- Tool use row 1 -->
+  <rect x="244" y="122" width="380" height="26" fill="#030603" rx="2" ry="2"/>
+  <text x="258" y="139" fill="#107808" font-size="12">⬡</text>
+  <text x="274" y="139" fill="#1db010" font-size="12">Read</text>
+  <text x="318" y="139" fill="#107808" font-size="12">claude-code.d.ts · lines 1–80</text>
+
+  <!-- Assistant message 1 -->
+  <rect x="244" y="162" width="720" height="100" fill="#060b06" rx="2" ry="2"/>
+  <rect x="244" y="162" width="720" height="100" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
+  <text x="258" y="183" fill="#39ff14" font-size="13" font-weight="bold" letter-spacing="1">register.tsx</text>
+  <text x="258" y="205" fill="#39ff14" font-size="13">Hook</text>
+  <rect x="295" y="192" width="80" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="299" y="205" fill="#00ffe0" font-size="12">tool.call</text>
+  <text x="379" y="205" fill="#39ff14" font-size="13">after</text>
+  <rect x="411" y="192" width="62" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="415" y="205" fill="#00ffe0" font-size="12">next(e)</text>
+  <text x="477" y="205" fill="#39ff14" font-size="13">so you get the result too.</text>
+  <text x="258" y="229" fill="#39ff14" font-size="13">Write to</text>
+  <rect x="307" y="216" width="92" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="311" y="229" fill="#00ffe0" font-size="12">$.fs.write</text>
+  <text x="403" y="229" fill="#39ff14" font-size="13">— the engine keeps handles open between calls.</text>
+  <text x="258" y="251" fill="#139d13" font-size="13">Each entry: timestamp, tool name, truncated args, exit status.</text>
+
+  <!-- Tool use row 2 -->
+  <rect x="244" y="278" width="300" height="26" fill="#030603" rx="2" ry="2"/>
+  <text x="258" y="295" fill="#107808" font-size="12">⬡</text>
+  <text x="274" y="295" fill="#1db010" font-size="12">Write</text>
+  <text x="318" y="295" fill="#107808" font-size="12">hooks/register.tsx</text>
+
+  <!-- Assistant message 2 -->
+  <rect x="244" y="318" width="600" height="66" fill="#060b06" rx="2" ry="2"/>
+  <rect x="244" y="318" width="600" height="66" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
+  <text x="258" y="339" fill="#39ff14" font-size="13">Written. The hook runs</text>
+  <rect x="398" y="326" width="62" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="402" y="339" fill="#00ffe0" font-size="12">next(e)</text>
+  <text x="464" y="339" fill="#39ff14" font-size="13">first, then appends to</text>
+  <rect x="627" y="326" width="118" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="631" y="339" fill="#00ffe0" font-size="12">tool-calls.log</text>
+  <text x="753" y="339" fill="#39ff14" font-size="13">.</text>
+  <text x="258" y="362" fill="#139d13" font-size="13">Reload happens automatically when the turn ends.</text>
+  <text x="258" y="375" fill="#107808" font-size="12">· mod folder · watch active</text>
+
+  <!-- User message 2 -->
+  <rect x="720" y="400" width="516" height="38" fill="#0a110a" rx="2" ry="2"/>
+  <rect x="720" y="400" width="516" height="38" fill="none" stroke="#39ff14" stroke-width="1" rx="2" ry="2"/>
+  <text x="736" y="424" fill="#39ff14" font-size="13">nice. does it handle tool errors too</text>
+
+  <!-- Assistant message 3 -->
+  <rect x="244" y="454" width="740" height="80" fill="#060b06" rx="2" ry="2"/>
+  <rect x="244" y="454" width="740" height="80" fill="none" stroke="#1db010" stroke-width="1" rx="2" ry="2"/>
+  <text x="258" y="475" fill="#39ff14" font-size="13">Yes —</text>
+  <rect x="295" y="462" width="62" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="299" y="475" fill="#00ffe0" font-size="12">next(e)</text>
+  <text x="361" y="475" fill="#39ff14" font-size="13">resolves to the result object regardless; check</text>
+  <rect x="665" y="462" width="104" height="18" fill="#030603" rx="1" ry="1"/>
+  <text x="669" y="475" fill="#ffb000" font-size="12">result.error</text>
+  <text x="258" y="499" fill="#39ff14" font-size="13">after the await and log it separately if set.</text>
+  <text x="258" y="521" fill="#139d13" font-size="13">If the tool throws instead of returning an error, the hook's own catch covers it.</text>
+
+  <!-- Input bar -->
+  <rect x="224" y="736" width="1056" height="44" fill="#060b06"/>
+  <line x1="224" y1="736" x2="1280" y2="736" stroke="#1db01022" stroke-width="1"/>
+  <rect x="244" y="750" width="940" height="22" fill="#0a110a" rx="2" ry="2"/>
+  <rect x="244" y="750" width="940" height="22" fill="none" stroke="#1db01055" stroke-width="1" rx="2" ry="2"/>
+  <text x="1200" y="765" fill="#107808" font-size="11">↵ send</text>
+
+  <!-- Subtle scanline overlay every 4px -->
+  <rect width="1280" height="780" fill="url(#scan)" opacity="0.04"/>
+  <defs>
+    <pattern id="scan" x="0" y="0" width="1" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#000000"/>
+    </pattern>
+  </defs>
+</svg>
