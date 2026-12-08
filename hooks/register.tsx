@@ -1,5 +1,22 @@
+import { atom, read, update } from 'claude-code'
 import type { Register, ThemeSetArgs } from 'claude-code'
 import { makeColors } from './make-colors.js'
+
+const QUOTES = [
+  'Present day, present time.',
+  'No matter where you go, everyone is connected.',
+  "If you're not remembered, then you never existed.",
+  'Close the world. Open the nExt.',
+  'What do you see? Reality, or what you think is real?',
+  "You don't need to know more than this.",
+  'The Wired is not a medium of communication. It is a world in itself.',
+  'Fulfillment of a person\'s consciousness — that which one calls the self.',
+  'All things in this world are connected. All things flow into one.',
+  'Your body is not your real self. The real you lives here, in the Wired.',
+]
+
+const connectedAt = atom({ plugin: 'lain-theme', key: 'connectedAt' } as const, '')
+const toolCount   = atom({ plugin: 'lain-theme', key: 'toolCount'   } as const, 0)
 
 const { theme, problems } = makeColors({
   label: 'Lain // The Wired',
@@ -72,30 +89,72 @@ const STYLED: ThemeSetArgs = {
   },
 }
 
+function randomQuote(): string {
+  return QUOTES[Math.floor(Math.random() * QUOTES.length)]
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const unpainted = problems.find(line => line.startsWith("Desktop won't paint"))
-    if (unpainted !== undefined) {
-      $.ui.toast(unpainted)
-    }
+    if (unpainted !== undefined) $.ui.toast(unpainted)
 
     try {
       const set = await $.theme.set(STYLED)
-      if (!set.isDrawn) {
-        $.ui.status('lain: ' + set.reason)
-      }
+      if (!set.isDrawn) $.ui.status('lain: ' + set.reason)
     } catch {
-      // Older build — apply without style
       try {
         const set = await $.theme.set(BASE)
-        if (!set.isDrawn) {
-          $.ui.status('lain: ' + set.reason)
-        }
+        if (!set.isDrawn) $.ui.status('lain: ' + set.reason)
       } catch (err) {
         $.ui.toast(String(err))
       }
     }
 
+    // Record connection time
+    const now = new Date().toISOString().slice(0, 19).replace('T', ' ')
+    await update($, connectedAt, () => now)
+    await update($, toolCount, () => 0)
+
+    // Quote on connect
+    $.ui.toast(randomQuote())
+
+    // Register /wired slash command
+    await $.command.register({ name: 'wired', description: 'The Wired speaks.' })
+
     return next(e)
+  })
+
+  // Count tool calls for the band
+  on('tool.call', async ($, e, next) => {
+    await update($, toolCount, n => n + 1)
+    return next(e)
+  })
+
+  // AbovePrompt band — wired connection status
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.props.hasSurvey) return next(e)
+    const at = await read($, connectedAt)
+    if (!at) return next(e)
+
+    const tools = await read($, toolCount)
+    const { Box, Text } = $.ui.resolve(e)
+
+    return (
+      <Box>
+        <Text color="#5b21b6">◈ WIRED</Text>
+        <Text color="#3a2858">{'  //  '}</Text>
+        <Text color="#4a3570">{at}</Text>
+        {tools > 0 && (
+          <Text color="#3a2858">{'  ·  '}{String(tools)}{' call'}{tools === 1 ? '' : 's'}</Text>
+        )}
+      </Box>
+    )
+  })
+
+  // /wired — emit a quote
+  on('command.run', { command: 'wired' }, ($, _e) => {
+    const quote = randomQuote()
+    $.ui.toast(quote)
+    return { text: `> ${quote}` }
   })
 }
